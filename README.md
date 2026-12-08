@@ -108,3 +108,19 @@ narrate(report);     // 한국어 해석 문장 배열
 ## 라이선스
 
 MIT © 2026 송창기
+
+<!-- handoff:start -->
+## 이어서 분석 — 제품군 연계 (`hub-nav` · `?q=` · `?inspect=`)
+
+이 사이트는 `hub/hub-nav.js`(제품군 **G4**)를 쓰고, 아래 형제 도구로 맥락을 넘긴다.
+설문 지표 분석 → 처리방침 개정 대조 · 무결성 검사.
+
+| 도구 | 주소 | 넘기는 값 |
+|---|---|---|
+| privacy-policy-redline | https://changgi.github.io/privacy-policy-redline/?inspect=demo | `?inspect=demo` |
+| aic | https://aic.archives.ai.kr/ | `-` |
+
+받는 쪽 규칙은 같다 — `?q=<문구>`는 120자로 자르고 제어문자를 지운 뒤 화면에는 `textContent`로만 넣는다.
+검색·필터가 있는 도구는 그 문구로 바로 좁히고, 없으면 「이어받은 질의」로만 남긴다.
+`?inspect=<값>`은 그 도구의 특정 구역·샘플·실험실을 바로 연다.
+<!-- handoff:end -->
