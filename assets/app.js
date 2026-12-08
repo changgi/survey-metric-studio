@@ -140,13 +140,20 @@ function grade(v) {
   return 'bad';
 }
 
+function gradeNPS(v) {
+  if (v === null || v === undefined) return '';
+  if (v >= 50) return 'good';
+  if (v >= 0) return 'warn';
+  return 'bad';
+}
+
 function renderKPIs(report) {
   const s = report.overall;
   el.kpis.innerHTML = `
     <div class="kpi"><span>응답</span><b>${s.respondents}</b><em>척도 문항 ${s.items}개</em></div>
     <div class="kpi ${grade(s.meanP100)}"><span>평균 5점 환산</span><b>${s.meanP100 ?? '—'}</b><em>현행 방식</em></div>
     <div class="kpi ${grade(s.meanT2B)}"><span>평균 Top-2 Box</span><b>${s.meanT2B ?? '—'}</b><em>긍정 응답 비율</em></div>
-    <div class="kpi ${report.npsItem ? grade((report.npsItem.nps + 100) / 2) : ''}"><span>NPS</span><b>${report.npsItem ? report.npsItem.nps : '—'}</b><em>${report.npsItem ? `추천 ${report.npsItem.promoters} · 비추천 ${report.npsItem.detractors}` : '추천의향 문항 없음'}</em></div>`;
+    <div class="kpi ${report.npsItem ? gradeNPS(report.npsItem.nps) : ''}"><span>NPS</span><b>${report.npsItem ? report.npsItem.nps : '—'}</b><em>${report.npsItem ? `추천 ${report.npsItem.promoters} · 비추천 ${report.npsItem.detractors}` : '추천의향 문항 없음'}</em></div>`;
 }
 
 function sortedItems(report) {
@@ -255,7 +262,7 @@ function renderItems(report) {
             <span class="chipm ${(i.b2b ?? 0) >= 20 ? 'lo' : ''}">Bottom-2 <b>${i.b2b ?? '—'}</b></span>
             <span class="chipm ${(i.nss ?? 0) < 50 ? 'lo' : 'hi'}">NSS <b>${i.nss ?? '—'}</b></span>
             <span class="chipm">7점 보정 <b>${i.bias7 ?? '—'}</b></span>
-            <span class="chipm">보통 <b>${i.neutralShare ?? '—'}</b>%</span>
+            <span class="chipm">보통 <b>${i.neutralShare ?? '—'}%</b></span>
           </div>
           <p class="item-note">${escapeHTML(notes.join(' '))}</p>
         </article>`;
