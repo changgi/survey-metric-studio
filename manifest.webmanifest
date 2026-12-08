@@ -1,0 +1,16 @@
+{
+  "name": "Metric — 만족도 설문 다지표 분석",
+  "short_name": "Metric",
+  "description": "만족도 설문 CSV로 5점 환산·Top-2 Box·Top-Box·NSS·7점 보정을 한 번에 계산합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#0b1626",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/favicon-32.png", "sizes": "32x32", "type": "image/png" }
+  ]
+}

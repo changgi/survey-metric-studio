@@ -1,0 +1,13 @@
+{
+  "name": "survey-metric-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "만족도 설문 다지표 분석 — 5점 환산·Top-2 Box·NSS·7점 보정을 나란히",
+  "license": "MIT",
+  "scripts": {
+    "test": "NODE_OPTIONS=--require ./scripts/local-dns.cjs vitest run",
+    "e2e": "python3 scripts/e2e_check.py"
+  },
+  "devDependencies": { "vitest": "^2.1.9" }
+}

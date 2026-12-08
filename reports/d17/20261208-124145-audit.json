@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "generated_at": "2026-12-08 12:41:50 KST",
+    "version": "1.1.0",
+    "browser": "159.0.8154.6",
+    "python": "3.12.16",
+    "platform": "Linux-6.12.118-guest-1.2-x86_64-with-glibc2.41",
+    "viewports": {
+      "desktop": [
+        1920,
+        1080
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "json_path": "/workspace/work/claude-recover-batch5/survey-metric-studio/reports/d17/20261208-124145-audit.json",
+    "md_path": "/workspace/work/claude-recover-batch5/survey-metric-studio/reports/d17/20261208-124145-audit.md",
+    "reference": "references/design-17-sites.md"
+  },
+  "sites": [
+    {
+      "url": "http://127.0.0.1:8171/index.html",
+      "label": "metric-local",
+      "desktop": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "kind": "desktop"
+        },
+        "url": "http://127.0.0.1:8171/index.html",
+        "label": "metric-local",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "Metric — 만족도 설문 다지표 분석 스튜디오",
+            "lang": "ko",
+            "url": "http://127.0.0.1:8171/index.html",
+            "readyState": "complete",
+            "bodyHeight": 2550,
+            "pageHeight": 2550
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 1920,
+            "scrollW": 1920,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 10,
+            "rootSize": 16,
+            "h1Size": 62,
+            "ratio": 4.13,
+            "h1Count": 1,
+            "h2Count": 2,
+            "h3Count": 6,
+            "h2Size": 33,
+            "h3Size": 17,
+            "h1Text": "같은 데이터,다른 점수",
+            "h1Texts": [
+              "같은 데이터,다른 점수"
+            ],
+            "h2Text": "CSV 한 장이면 됩니다",
+            "h3Text": "응답 자료",
+            "fontFamilies": [
+              "system-ui",
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Arial"
+            ],
+            "fontFamilyCount": 4
+          },
+          "footer": {
+            "found": true,
+            "height": 247,
+            "links": 5,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "Metric 만족도 설문 다지표 분석 스튜디오. 5점 환산·Top-2 Box·Top-Box·NSS·7점 보정을 한 번에 계산하고, 지표가 갈리는 문항을 드러냅니다. 계산은 전부 브라우저에서. GitHub 저장소 사용 안내 MIT 라이선스 계산식 만든 사람 © 2026 송창기 · MIT License · 자료 전송 없음 버전 v1.0.0 · 외부 CDN 0 · 정적 페이지",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 373,
+            "transitioned": 10,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 20,
+            "compliant": 20,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 61,
+            "pass": 61,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 2,
+            "ctaTexts": [
+              "자료 입력으로 바로 가기",
+              "샘플로 체험하기"
+            ],
+            "linksInViewport": 10
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 1,
+            "shadowCards": 2,
+            "gradientCount": 1,
+            "paperSignal": false
+          },
+          "icons": {
+            "svgCount": 1,
+            "strokeWidths": []
+          },
+          "metaSeo": {
+            "icons": [
+              {
+                "rel": "icon",
+                "href": "assets/favicon.svg",
+                "type": "image/svg+xml",
+                "sizes": ""
+              },
+              {
+                "rel": "icon",
+                "href": "assets/favicon-32.png",
+                "type": "image/png",
+                "sizes": "32x32"
+              },
+              {
+                "rel": "apple-touch-icon",
+                "href": "assets/apple-touch-icon.png",
+                "type": "",
+                "sizes": ""
+              }
+            ],
+            "iconDoublePrefix": 0,
+            "iconDataEmpty": 0,
+            "ogImage": "https://changgi.github.io/survey-metric-studio/og.png",
+            "ogUrl": "https://changgi.github.io/survey-metric-studio/",
+            "ogImageWidth": "1200",
+            "ogImageHeight": "630",
+            "ogTitle": "같은 데이터, 다른 점수 — 만족도 다지표 분석",
+            "twitterCard": "summary_large_image",
+            "twitterImage": "https://changgi.github.io/survey-metric-studio/og.png",
+            "canonical": "https://changgi.github.io/survey-metric-studio/",
+            "canonicalCount": 1,
+            "themeColor": "#0b1626"
+          },
+          "clipGuard": {
+            "html": "clip",
+            "body": "clip"
+          },
+          "tokens": {
+            "cssCustomProperties": 29
+          },
+          "sections": {
+            "sectionCount": 7,
+            "navCount": 2
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 24310,
+          "keyframes": 0,
+          "customProperties": 36
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 10,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "overflowTrace": {
+          "max": 0,
+          "at": 0,
+          "final": 0,
+          "samples": 97
+        },
+        "faviconIco": null,
+        "hydration": {
+          "mismatch": false,
+          "samples": []
+        },
+        "screenshot": "/workspace/work/claude-recover-batch5/survey-metric-studio/reports/d17/shots/127.0.0.1-8171-index.html-1920x1080.png",
+        "durationMs": 2068
+      },
+      "mobile": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "kind": "mobile"
+        },
+        "url": "http://127.0.0.1:8171/index.html",
+        "label": "metric-local",
+        "status": 200,
+        "navError": null,
+        "metrics": {
+          "doc": {
+            "title": "Metric — 만족도 설문 다지표 분석 스튜디오",
+            "lang": "ko",
+            "url": "http://127.0.0.1:8171/index.html",
+            "readyState": "complete",
+            "bodyHeight": 3731,
+            "pageHeight": 3731
+          },
+          "overflow": {
+            "px": 0,
+            "viewportW": 390,
+            "scrollW": 390,
+            "offenders": []
+          },
+          "type": {
+            "bodySize": 15,
+            "bodySamples": 10,
+            "rootSize": 16,
+            "h1Size": 40,
+            "ratio": 2.67,
+            "h1Count": 1,
+            "h2Count": 2,
+            "h3Count": 6,
+            "h2Size": 26,
+            "h3Size": 17,
+            "h1Text": "같은 데이터,다른 점수",
+            "h1Texts": [
+              "같은 데이터,다른 점수"
+            ],
+            "h2Text": "CSV 한 장이면 됩니다",
+            "h3Text": "응답 자료",
+            "fontFamilies": [
+              "system-ui",
+              "Noto Sans KR",
+              "JetBrains Mono",
+              "Arial"
+            ],
+            "fontFamilyCount": 4
+          },
+          "footer": {
+            "found": true,
+            "height": 397,
+            "links": 5,
+            "hasCopyright": true,
+            "hasSource": true,
+            "text": "Metric 만족도 설문 다지표 분석 스튜디오. 5점 환산·Top-2 Box·Top-Box·NSS·7점 보정을 한 번에 계산하고, 지표가 갈리는 문항을 드러냅니다. 계산은 전부 브라우저에서. GitHub 저장소 사용 안내 MIT 라이선스 계산식 만든 사람 © 2026 송창기 · MIT License · 자료 전송 없음 버전 v1.0.0 · 외부 CDN 0 · 정적 페이지",
+            "tag": "footer"
+          },
+          "motion": {
+            "scanned": 373,
+            "transitioned": 10,
+            "animatedEls": 0,
+            "infiniteAnimations": 0,
+            "layoutTransitionCount": 0,
+            "longTransitionCount": 0,
+            "layoutTransitions": [],
+            "longTransitions": [],
+            "runningAnimations": 0,
+            "totalAnimations": 0
+          },
+          "touch": {
+            "total": 16,
+            "compliant": 16,
+            "hardCount": 0,
+            "softCount": 0,
+            "hard": [],
+            "soft": []
+          },
+          "contrast": {
+            "checked": 57,
+            "pass": 57,
+            "fail": 0,
+            "unknown": 0,
+            "worst": []
+          },
+          "hero": {
+            "h1InViewport": true,
+            "ctaInViewport": 2,
+            "ctaTexts": [
+              "자료 입력으로 바로 가기",
+              "샘플로 체험하기"
+            ],
+            "linksInViewport": 6
+          },
+          "depth": {
+            "bodyBgImage": false,
+            "layeredSections": 1,
+            "shadowCards": 2,
+            "gradientCount": 1,
+            "paperSignal": false
+          },
+          "icons": {
+            "svgCount": 1,
+            "strokeWidths": []
+          },
+          "metaSeo": {
+            "icons": [
+              {
+                "rel": "icon",
+                "href": "assets/favicon.svg",
+                "type": "image/svg+xml",
+                "sizes": ""
+              },
+              {
+                "rel": "icon",
+                "href": "assets/favicon-32.png",
+                "type": "image/png",
+                "sizes": "32x32"
+              },
+              {
+                "rel": "apple-touch-icon",
+                "href": "assets/apple-touch-icon.png",
+                "type": "",
+                "sizes": ""
+              }
+            ],
+            "iconDoublePrefix": 0,
+            "iconDataEmpty": 0,
+            "ogImage": "https://changgi.github.io/survey-metric-studio/og.png",
+            "ogUrl": "https://changgi.github.io/survey-metric-studio/",
+            "ogImageWidth": "1200",
+            "ogImageHeight": "630",
+            "ogTitle": "같은 데이터, 다른 점수 — 만족도 다지표 분석",
+            "twitterCard": "summary_large_image",
+            "twitterImage": "https://changgi.github.io/survey-metric-studio/og.png",
+            "canonical": "https://changgi.github.io/survey-metric-studio/",
+            "canonicalCount": 1,
+            "themeColor": "#0b1626"
+          },
+          "clipGuard": {
+            "html": "clip",
+            "body": "clip"
+          },
+          "tokens": {
+            "cssCustomProperties": 29
+          },
+          "sections": {
+            "sectionCount": 7,
+            "navCount": 2
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "warnings": [],
+        "css": {
+          "reducedMotionQuery": true,
+          "hasWillChange": false,
+          "blockedSheets": 0,
+          "bytes": 24310,
+          "keyframes": 0,
+          "customProperties": 36
+        },
+        "motionProbe": {
+          "normal": {
+            "animated": 0,
+            "transitions": 10,
+            "running": 0
+          },
+          "reduce": {
+            "animated": 0,
+            "transitions": 0,
+            "running": 0
+          }
+        },
+        "overflowTrace": {
+          "max": 0,
+          "at": 0,
+          "final": 0,
+          "samples": 93
+        },
+        "faviconIco": null,
+        "hydration": {
+          "mismatch": false,
+          "samples": []
+        },
+        "screenshot": "/workspace/work/claude-recover-batch5/survey-metric-studio/reports/d17/shots/127.0.0.1-8171-index.html-390x844.png",
+        "durationMs": 1958
+      },
+      "scored": {
+        "criteria": [
+          {
+            "key": "overflow",
+            "name": "① 가로 넘침 0",
+            "ref": "Mobbin / BeUI",
+            "max": 20,
+            "score": 20,
+            "status": "pass",
+            "summary": "넘침 0px (390) · 넘침 0px (1920)",
+            "evidence": [
+              "1920px — 스크롤 폭 1920px / 뷰포트 1920px · 넘침 0px",
+              "390px — 스크롤 폭 390px / 뷰포트 390px · 넘침 0px"
+            ]
+          },
+          {
+            "key": "errors",
+            "name": "② 콘솔·페이지 오류 0",
+            "ref": "안정성",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "오류 0건 (1920 0 · 390 0)",
+            "evidence": [
+              "콘솔 오류 0 · 페이지 예외 0"
+            ]
+          },
+          {
+            "key": "type",
+            "name": "③ 타이포 위계",
+            "ref": "Font in Logo / Recent Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "H1/본문 4.13:1 · H1 1개",
+            "evidence": [
+              "본문 15px · H1 62px → 비율 **4.13:1** (기준 1.6:1)",
+              "H1 1개 · H2 2개 · H3 6개",
+              "크기: H1 62.0px / H2 33.0px / H3 17.0px",
+              "H1 문구: “같은 데이터,다른 점수”",
+              "폰트 계열 4종 사용: system-ui, Noto Sans KR, JetBrains Mono, Arial"
+            ]
+          },
+          {
+            "key": "footer",
+            "name": "④ 푸터 구조",
+            "ref": "Footer Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "푸터 있음 · 링크 5개",
+            "evidence": [
+              "푸터 발견 (`footer`, 높이 247px)",
+              "링크 5개 · 저작권 표기 있음 · 출처/버전/약관 있음",
+              "문구: “Metric 만족도 설문 다지표 분석 스튜디오. 5점 환산·Top-2 Box·Top-Box·NSS·7점 보정을 한 번에 계산하고, 지표가 갈리는 문항을 드러냅니다. 계산은 전부 브라우저에서. GitHub 저장소 사용 안내 MIT 라이선스 계산식 만든 사람 © 2026 송창기 · MIT ”"
+            ]
+          },
+          {
+            "key": "motion",
+            "name": "⑤ 60fps·reduced-motion",
+            "ref": "60FPS / Motion in Design",
+            "max": 15,
+            "score": 15.0,
+            "status": "pass",
+            "summary": "reduced-motion 대응 · 레이아웃 트랜지션 0개",
+            "evidence": [
+              "`prefers-reduced-motion` CSS 있음 · 기능 반응 확인 (애니메이션 10개 → 0개)",
+              "레이아웃 속성 트랜지션 0개 (width·height·top·left 등 → GPU 비친화)",
+              "0.3초 초과 트랜지션 0개 · 정의된 @keyframes 0개"
+            ]
+          },
+          {
+            "key": "touch",
+            "name": "⑥ 터치 타겟",
+            "ref": "BeUI / Mobbin",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "44px 충족률 100.0% (16개)",
+            "evidence": [
+              "390px 상호작용 요소 16개 중 44px 미만 0개 (작은 타겟 0개 · 24~43px 0개) → 충족률 100.0%"
+            ]
+          },
+          {
+            "key": "contrast",
+            "name": "⑦ 명도 대비",
+            "ref": "WCAG AA",
+            "max": 10,
+            "score": 10.0,
+            "status": "pass",
+            "summary": "통과율 100.0% (61/61)",
+            "evidence": [
+              "검사 61개 · 통과 61개 (100.0%) · 미달 0개 · 판정불가(배경 이미지) 0개"
+            ]
+          }
+        ],
+        "total": 100.0,
+        "grade": "A+",
+        "measured": true,
+        "max": 100,
+        "summary": {
+          "title": "Metric — 만족도 설문 다지표 분석 스튜디오",
+          "status": 200,
+          "desktop": {
+            "overflowPx": 0,
+            "errors": 0,
+            "h1": "같은 데이터,다른 점수",
+            "bodyHeight": 2550,
+            "durationMs": 2068
+          },
+          "mobile": {
+            "overflowPx": 0,
+            "errors": 0,
+            "touchTotal": 16,
+            "durationMs": 1958
+          }
+        }
+      },
+      "gate": {
+        "checks": [
+          {
+            "key": "favicon",
+            "status": "pass",
+            "evidence": [
+              "icon `icon` href `assets/favicon.svg`",
+              "icon `icon` href `assets/favicon-32.png`",
+              "icon `apple-touch-icon` href `assets/apple-touch-icon.png`"
+            ]
+          },
+          {
+            "key": "share_card",
+            "status": "pass",
+            "evidence": [
+              "og:image `https://changgi.github.io/survey-metric-studio/og.png` · og:image:width×height 1200×630",
+              "og:url `https://changgi.github.io/survey-metric-studio/` · canonical `https://changgi.github.io/survey-metric-studio/` · twitter:card `summary_large_image`"
+            ]
+          },
+          {
+            "key": "hydration",
+            "status": "pass",
+            "evidence": [
+              "콘솔 오류 0 · 페이지 예외 0 · 하이드레이션 신호 없음"
+            ]
+          },
+          {
+            "key": "mobile_width",
+            "status": "pass",
+            "evidence": [
+              "로딩 중 최대 넘침 0px (t=0ms, 샘플 93) · settle 후 0px",
+              "`overflow-x` html=clip · body=clip"
+            ]
+          }
+        ],
+        "failed": 0,
+        "warned": 0,
+        "passed": 4,
+        "ok": true
+      },
+      "actions": [
+        {
+          "priority": "P2",
+          "title": "배경 깊이감 2~3레이어 (Backgrounds Supply)",
+          "detail": "종이/한지 그라디언트 1겹 + 미세 노이즈(SVG turbulence, opacity .04) + 카드 그림자 1단계로 깊이를 만든다."
+        }
+      ]
+    }
+  ]
+}

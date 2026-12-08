@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Metric">
+  <rect width="64" height="64" rx="8" fill="#0a201e"/>
+  <rect x="4" y="4" width="56" height="56" rx="6" fill="none" stroke="#5fd3c4" stroke-width="1.4" opacity="0.7"/>
+  <rect x="14" y="34" width="9" height="16" rx="2" fill="#5fd3c4" opacity="0.65"/>
+  <rect x="27" y="24" width="9" height="26" rx="2" fill="#5fd3c4" opacity="0.85"/>
+  <rect x="40" y="15" width="9" height="35" rx="2" fill="#5fd3c4"/>
+</svg>

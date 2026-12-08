@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+reports/server.log
+reports/srv.pid
+reports/*/shots/
+snapshots/
+snap*.png
+_parity_probe.mjs
+_t.mjs

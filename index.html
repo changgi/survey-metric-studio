@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metric — 만족도 설문 다지표 분석 스튜디오</title>
+<meta name="description" content="만족도 설문 CSV 한 장으로 5점 환산·Top-2 Box·Top-Box·NSS·7점 보정을 나란히 계산합니다. 같은 데이터가 지표에 따라 다르게 읽히는 지점과 개선 우선순위를 보여 줍니다. 자료는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/survey-metric-studio/">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metric">
+<meta property="og:title" content="같은 데이터, 다른 점수 — 만족도 다지표 분석">
+<meta property="og:description" content="5점 환산·Top-2 Box·Top-Box·NSS·7점 보정을 나란히. 지표가 갈리는 문항과 개선 우선순위를 한 화면에서.">
+<meta property="og:url" content="https://changgi.github.io/survey-metric-studio/">
+<meta property="og:image" content="https://changgi.github.io/survey-metric-studio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metric 화면 — 지표 비교 표와 응답 분포 막대">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="같은 데이터, 다른 점수 — 만족도 다지표 분석">
+<meta name="twitter:description" content="5점 환산은 보통에 50점을 준다. Top-2 Box·NSS·7점 보정과 나란히 놓으면 무엇이 숨어 있는지 보인다.">
+<meta name="twitter:image" content="https://changgi.github.io/survey-metric-studio/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  :focus-visible { outline: 2px solid #0b6b63; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#data">자료 입력으로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="Metric 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2" y="11" width="3.4" height="7" rx="1" fill="#5fd3c4"/>
+          <rect x="8.3" y="6" width="3.4" height="12" rx="1" fill="#5fd3c4" opacity=".75"/>
+          <rect x="14.6" y="2" width="3.4" height="16" rx="1" fill="#5fd3c4" opacity=".5"/>
+        </svg>
+      </span>
+      <span class="brand-name">Metric<span class="brand-sub">만족도 설문 다지표 분석</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#data">자료</a>
+      <a href="#metrics">지표</a>
+      <a href="#items">문항</a>
+      <a href="#cross">교차</a>
+      <a class="gh" href="https://github.com/changgi/survey-metric-studio">소스</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Survey metrics</p>
+      <h1 id="hero-title">같은 데이터,<br><em>다른 점수</em></h1>
+      <p class="lede">5점 환산은 「보통」에 50점을 줍니다. 그래서 부정이 한 명도 없어도 점수가 깎이고, 보통이 몰린 문항은 70점대로 보입니다. 네 가지 지표를 나란히 놓으면 그 간격이 먼저 보입니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="load-sample" type="button">샘플로 체험하기</button>
+        <a class="btn ghost" href="#data">내 CSV 넣기</a>
+      </div>
+      <ul class="hero-notes">
+        <li><b>4+2</b><span>지표 6종 동시 계산</span></li>
+        <li><b>0 전송</b><span>CSV가 브라우저를 떠나지 않음</span></li>
+        <li><b>37</b><span>파이썬 교차검증 항목</span></li>
+      </ul>
+    </div>
+
+    <aside class="console" aria-label="지표가 갈리는 예시">
+      <div class="console-head"><b>Q4 운영 시간 적절성</b><span>샘플 64명</span></div>
+      <div class="console-q">부정 응답 0명인데, 두 지표가 30점 벌어집니다.</div>
+      <div class="console-nums">
+        <div class="cnum"><span>5점 환산</span><b>70.31</b></div>
+        <div class="cnum low"><span>Top-2 Box</span><b>40.63</b></div>
+      </div>
+      <div class="console-bar" aria-hidden="true">
+        <i style="width:10.9%;background:#0b6b63"></i>
+        <i style="width:29.7%;background:#2e9e8f"></i>
+        <i style="width:59.4%;background:#c9a227"></i>
+      </div>
+      <div class="console-foot"><span>매우 만족 10.9% · 만족 29.7% · 보통 59.4%</span><span>보통 38명</span></div>
+    </aside>
+  </div>
+</section>
+
+<section id="data" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01 — 자료</span>
+      <h2 id="data-title">CSV 한 장이면 됩니다</h2>
+      <p>구글 폼·네이버 폼·엑셀에서 받은 응답 파일을 그대로 붙여넣으세요. 1~5점 척도, 1~7점 척도, 0~10 추천의향, 범주형(소속·직급), 주관식을 스스로 구분하고, 잘못 잡힌 열은 직접 바꿀 수 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>응답 자료</h3>
+      </div>
+      <div class="panel-body">
+        <label class="visually-hidden" for="csv-text">설문 응답 CSV</label>
+        <textarea id="csv-text" spellcheck="false" placeholder="응답ID,소속,직급,Q1,Q2,Q3,Q4,Q5,Q6,추천의향,개선의견&#10;R001,기록관리과,7급,5,4,4,3,4,5,9,좋았습니다&#10;R002,전산팀,6급,4,4,3,3,3,4,8,"></textarea>
+
+        <div class="row-actions">
+          <label class="btn ghost on-light small file-btn">CSV 파일 선택
+            <input type="file" id="csv-file" accept=".csv,.txt,.tsv,text/csv,text/plain">
+          </label>
+          <button class="btn ghost on-light small" id="sample-2" type="button">샘플 불러오기</button>
+          <button class="btn on-light" id="run-analyze" type="button" disabled>분석하기</button>
+          <span class="meta" id="data-meta">비어 있음</span>
+        </div>
+
+        <div class="opts">
+          <label for="bias-preset">7점 보정 가정
+            <select id="bias-preset">
+              <option value="0.6,0.3,0.1" selected>다소만족 60% · 보통 30% · 다소불만 10%</option>
+              <option value="0.5,0.35,0.15">50% · 35% · 15%</option>
+              <option value="0.7,0.2,0.1">70% · 20% · 10%</option>
+            </select>
+          </label>
+          <label for="missing-opt">결측
+            <select id="missing-opt">
+              <option value="exclude" selected>문항별 제외 (문항마다 n)</option>
+              <option value="listwise">완전응답만 (모든 척도 응답자)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="map" id="map" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metrics" aria-labelledby="metrics-title" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02 — 지표</span>
+      <h2 id="metrics-title">여섯 지표를 한 표에</h2>
+      <p>같은 응답을 5점 환산·Top-2 Box·Top-Box·Bottom-2 Box·NSS·7점 보정으로 각각 계산합니다. 「순위」는 5점 환산과 Top-2 Box에서 매긴 등수이고, 두 등수가 다르면 그 문항은 지표 선택에 따라 결론이 바뀝니다.</p>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="row-actions" style="margin-bottom:12px">
+      <label for="sort-metric" style="font-size:14.5px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center;gap:8px">정렬
+        <select id="sort-metric">
+          <option value="p100">5점 환산 높은 순</option>
+          <option value="t2b">Top-2 Box 높은 순</option>
+          <option value="nss">NSS 높은 순</option>
+          <option value="neutral">보통 비중 높은 순</option>
+          <option value="name">문항 순서</option>
+        </select>
+      </label>
+      <span class="meta" id="metrics-note"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="metric-table">
+        <caption class="visually-hidden">문항별 지표 비교</caption>
+        <thead>
+          <tr>
+            <th scope="col">문항</th>
+            <th scope="col">응답</th>
+            <th scope="col">5점 환산</th>
+            <th scope="col">Top-2 Box</th>
+            <th scope="col">Top-Box</th>
+            <th scope="col">NSS</th>
+            <th scope="col">7점 보정</th>
+            <th scope="col">보통</th>
+            <th scope="col">순위</th>
+          </tr>
+        </thead>
+        <tbody id="metric-body"></tbody>
+      </table>
+    </div>
+
+    <ul class="legend" aria-label="응답 분포 범례">
+      <li><i class="p5"></i>매우 만족</li>
+      <li><i class="p4"></i>만족</li>
+      <li><i class="p3"></i>보통</li>
+      <li><i class="p2"></i>불만족</li>
+      <li><i class="p1"></i>매우 불만족</li>
+    </ul>
+
+    <h3 style="margin:30px 0 10px;font-size:19px;font-weight:800;letter-spacing:-0.02em">지표 괴리 — Top-2 Box − 5점 환산</h3>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:15px">막대가 왼쪽이면 「보통이 많아 T2B가 낮다」, 오른쪽이면 「5점 환산이 더 짰다」는 뜻입니다. 괴리가 큰 문항부터 읽으세요.</p>
+    <div class="gaps" id="gaps"></div>
+  </div>
+</section>
+
+<section id="items" aria-labelledby="items-title" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03 — 문항</span>
+      <h2 id="items-title">문항마다 무슨 일이 있었나</h2>
+      <p>분포를 그대로 그리고, 지표 사이의 간격을 한 줄로 설명합니다. 표에서 숫자만 볼 때 놓치는 「보통의 두께」가 여기서 보입니다.</p>
+    </div>
+    <div class="items" id="items-list"></div>
+  </div>
+</section>
+
+<section id="cross" aria-labelledby="cross-title" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04 — 교차</span>
+      <h2 id="cross-title">어느 집단이 다르게 답했나</h2>
+      <p>소속·직급 같은 범주 열과 문항을 골라 집단별 점수를 비교합니다. 응답이 5명 미만인 집단은 표시해 두니, 그 차이를 결론으로 쓰지 마세요.</p>
+    </div>
+    <div class="cross-controls">
+      <label for="cross-group">집단
+        <select id="cross-group"></select>
+      </label>
+      <label for="cross-item">문항
+        <select id="cross-item"></select>
+      </label>
+      <span class="cross-note" id="cross-note"></span>
+    </div>
+    <div class="bars" id="cross-bars"></div>
+  </div>
+</section>
+
+<section id="report" aria-labelledby="report-title" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05 — 리포트</span>
+      <h2 id="report-title">보고에 붙일 문장과 파일</h2>
+      <p>해석 문장은 계산 결과에서 바로 만듭니다. 숫자를 옮겨 적다 틀리는 일을 줄이고, 결재 문서에는 요약과 함께 원자료(JSON)를 남기세요.</p>
+    </div>
+    <div class="report">
+      <ul class="narrative" id="narrative"></ul>
+      <div>
+        <div class="exports">
+          <button class="exp" id="exp-csv" type="button"><b>지표 표 CSV</b><span>엑셀에서 이어 작업</span><code>.csv</code></button>
+          <button class="exp" id="exp-md" type="button"><b>보고용 Markdown</b><span>요약 표 + 해석 + 괴리</span><code>.md</code></button>
+          <button class="exp" id="exp-json" type="button"><b>분석 결과 JSON</b><span>문항별 수치 전체</span><code>.json</code></button>
+          <button class="exp" id="exp-print" type="button"><b>인쇄 / PDF</b><span>표와 문항 카드를 그대로</span><code>print</code></button>
+        </div>
+        <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06 — 정의</span>
+      <h2 id="method-title">계산식과 한계</h2>
+      <p>지표마다 무엇을 세는지 분명히 적어 둡니다. 같은 숫자도 정의가 다르면 다른 이야기를 하기 때문입니다.</p>
+    </div>
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">5점 환산 (현행)</span>
+        <h3>보통에 50점</h3>
+        <p><code>(매우만족×20 + 만족×16 + 보통×12 + 불만족×8 + 매우불만족×4) ÷ n ÷ 20 × 100</code>. 기관 표준으로 널리 쓰이지만, 보통 응답이 많으면 점수가 실제 긍정 비율보다 높게 남습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">Top-2 Box · Top-Box</span>
+        <h3>긍정의 비율</h3>
+        <p><code>T2B = (매우만족 + 만족) ÷ n × 100</code>, <code>TB = 매우만족 ÷ n × 100</code>. 「몇 %가 긍정적으로 답했나」를 그대로 보여 줍니다. 보통은 긍정에 넣지 않습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">NSS · NPS</span>
+        <h3>균형과 추천</h3>
+        <p><code>NSS = ((매우만족+만족) − (불만족+매우불만족)) ÷ n × 100</code>. −100~+100이며 보통을 중립으로 둡니다. 추천의향 문항은 9~10 추천, 0~6 비추천으로 NPS를 냅니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">7점 보정</span>
+        <h3>가정을 밝힌 추정</h3>
+        <p>5점의 「보통」 응답자가 7점 척도였다면 다소만족·보통·다소불만으로 나뉘었을 것이라 가정합니다(기본 60·30·10%). 가정 기반이므로 차기 회차에서 7점으로 실측하는 것이 먼저입니다.</p>
+      </div>
+    </div>
+
+    <div class="mcard" style="margin-top:18px">
+      <h3 style="margin-top:0">이 도구가 하지 않는 것</h3>
+      <p style="margin:0">표본이 모집단을 대표하는지는 판단하지 않습니다. 응답률·무응답 편향·문항 간 신뢰도(Cronbach α)·유의성 검정은 다루지 않으며, 교차분석의 차이는 기술 통계일 뿐입니다. 결론에는 반드시 표본 수와 함께 적으세요. 자료는 서버로 전송되지 않고, 내보낸 파일만 남습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Metric</strong>
+        <p>만족도 설문 다지표 분석 스튜디오. 5점 환산·Top-2 Box·Top-Box·NSS·7점 보정을 한 번에 계산하고, 지표가 갈리는 문항을 드러냅니다. 계산은 전부 브라우저에서.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/survey-metric-studio">GitHub 저장소</a>
+        <a href="https://github.com/changgi/survey-metric-studio/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/survey-metric-studio/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">계산식</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 자료 전송 없음</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7ea;color:#7a1f2f">이 스튜디오는 브라우저에서 계산합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g4" defer></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
